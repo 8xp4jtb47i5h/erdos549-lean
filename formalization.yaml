@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 549 is false: a double star with R(T) > 4k − 1 at k = 4"
+  description: >-
+    A Lean 4 disproof of Erdős Problem 549 in the form stated by Formal Conjectures: it is not
+    true that every tree T with k vertices in one class and 2k in the other has diagonal Ramsey
+    number R(T) = 4k − 1. The witness is k = 4 and the double star S(3,7), whose centres have 3
+    and 7 leaves, with classes of sizes 4 and 8. An explicit 2-colouring of the edges of K₁₅
+    contains no monochromatic copy, so R(T) ≥ 16 > 15. The colouring is checked by the Lean
+    kernel.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C05"]
+
+sources:
+  - title: "Erdős Problem 549"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/549"
+    type: "web conjecture list"
+    location: "https://www.erdosproblems.com/549"
+    relationship: "formalizes"
+    note: "The problem as listed on erdosproblems.com, recorded there as disproved."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Asymptotics of Ramsey numbers of double stars"
+    authors:
+      - "Sergey Norin"
+      - "Yue Ru Sun"
+      - "Yi Zhao"
+    id: "arXiv:1605.03612"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1605.03612"
+    relationship: "background"
+    note: >-
+      Proves R(T) ≥ (4.2 − o(1))k for the double star with stars on k and 2k vertices, which
+      refutes the statement for all large k. That argument is not formalized here; the Lean proof
+      uses its own explicit finite witness at k = 4.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Generalized Ramsey theory for graphs—a survey"
+    authors:
+      - "Stefan A. Burr"
+    id: "Burr 1974"
+    type: "paper"
+    location: "Graphs and Combinatorics (Proc. Capital Conf., Washington, D.C., 1973), Springer, 1974, 52–75"
+    relationship: "background"
+    note: "Cited by Formal Conjectures as a source of the problem."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: ErdosProblems/549.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/549.lean"
+    relationship: "other"
+    note: >-
+      Source of the Lean statement, proved here verbatim, and of the definitions graphRamsey and
+      diagonalGraphRamsey (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean),
+      copied verbatim under the Apache License 2.0. The statement there carries no proof.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: the Formal Conjectures statement erdos_549 is proved as stated, with no sorry and
+    only the standard axioms. Not formalized: the asymptotic bound of Norin, Sun and Zhao, and the
+    SAT searches that found the colouring.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake and Mathlib. It encoded "no
+        monochromatic double star S(k−1, 2k−1) in a 2-colouring of K_{4k−1}" as a SAT problem
+        (python-sat with CaDiCaL), found a colouring for k = 4, confirmed it with two independent
+        checkers (exhaustive leaf choice and a networkx subgraph-monomorphism search), and wrote
+        and repaired the Lean code by compiling it repeatedly.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to find and work on the next problem it judged easiest to
+        solve and formalize.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    None. The theorem is the Formal Conjectures statement verbatim, and the definitions are copied
+    verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared character by character with the Formal Conjectures file at the
+    commit above. The colouring was checked by two programs independent of the SAT encoding and
+    by the Lean kernel. No independent human mathematical review has been performed.
+
+alignment:
+  namespace: "Erdos549"
+  statements:
+    - source: "Erdős Problem 549"
+      lean: "Erdos549.erdos_549"
+      module: "Challenge"
+      status: "proved"
+      note: "The Formal Conjectures statement, which is the negation of the conjectured equality."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statement and definitions; python-sat and
+  CaDiCaL for the search; Palomar's starter template.
